@@ -1,0 +1,36 @@
+KAO PARTY — PROJET ANDROID (CAPACITOR)
+====================================
+
+Ce dossier contient la version HTML fournie, intégrée dans un projet Capacitor.
+Le workflow GitHub Actions inclus permet de compiler un APK dans le cloud :
+Android Studio n'est donc pas nécessaire sur ton PC.
+
+MÉTHODE SANS ANDROID STUDIO (COMPILATION DANS LE CLOUD)
+1. Crée un compte gratuit sur https://github.com/ si tu n'en as pas.
+2. Crée un nouveau dépôt GitHub (Repository), par exemple « kao-party-android ».
+   Tu peux le laisser Private.
+3. Dans le dépôt, utilise « Add file » > « Upload files ».
+4. Décompresse l'archive ZIP sur ton PC, puis glisse-dépose TOUT le contenu
+   du dossier « kao-party-android » dans GitHub, y compris le dossier caché
+   « .github » et le fichier build-apk.yml qu'il contient.
+5. Valide l'envoi avec « Commit changes ».
+6. Ouvre l'onglet « Actions » du dépôt.
+7. Sélectionne « Build KAO Party APK », puis « Run workflow » > « Run workflow ».
+8. Attends que l'exécution soit terminée avec une coche verte.
+9. Ouvre cette exécution : dans « Artifacts », télécharge « KAO-Party-APK ».
+   Décompresse le ZIP téléchargé : il contient app-debug.apk.
+10. Envoie app-debug.apk sur ton Xiaomi (Drive, câble USB, etc.), ouvre-le,
+    autorise si nécessaire l'installation depuis cette source, puis installe.
+
+INSTALLATION
+- Il s'agit d'un APK debug destiné à un usage personnel/test, non publié sur le Play Store.
+- Pour les mises à jour, il faudra reconstruire l'APK avec la même application/signature.
+- Android peut afficher un avertissement lors de l'installation d'un APK téléchargé.
+
+NOTES
+- Le HTML original est conservé dans www/index.html.
+- Les données stockées avec localStorage restent locales à l'application Android.
+- Les commentaires d'intégration AdMob et Google Play Billing présents dans le HTML
+  sont des indications de branchement, pas des intégrations natives déjà actives.
+- Ce projet ne configure pas encore de signature de publication ni de publicités
+  ou achats natifs.
