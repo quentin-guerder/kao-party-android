@@ -1,0 +1,76 @@
+name: Build KAO Party APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: SDK Android
+        uses: android-actions/setup-android@v3
+
+      - name: Dépendances
+        run: |
+          npm install
+          CAP=$(node -p "require('@capacitor/core/package.json').version.split('.')[0]")
+          npm install "@capacitor/keyboard@^$CAP"
+
+      - name: Clavier par-dessus la page (rien n'est poussé)
+        run: |
+          node -e "
+          const fs=require('fs');const c=JSON.parse(fs.readFileSync('capacitor.config.json','utf8'));
+          c.plugins=c.plugins||{};c.plugins.Keyboard=Object.assign({},c.plugins.Keyboard,{resize:'none'});
+          fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2));"
+
+      - name: Projet Android
+        run: |
+          if [ ! -d android ]; then npx cap add android; fi
+          npx cap sync android
+
+      - name: Icône de l'application
+        run: |
+          pip install pillow
+          python3 scripts/generer_icones.py
+
+      - name: Clavier sans redimensionner la fenêtre
+        run: |
+          python3 - <<'PY'
+          import re
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p).read()
+          if 'windowSoftInputMode' in s:
+              s = re.sub(r'android:windowSoftInputMode="[^"]*"', 'android:windowSoftInputMode="adjustNothing"', s)
+          else:
+              s = s.replace('<activity', '<activity android:windowSoftInputMode="adjustNothing"', 1)
+          open(p, 'w').write(s)
+          PY
+
+      - name: Compiler l'APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Publier l'APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: kao-party-apk
+          path: android/app/build/outputs/apk/debug/*.apk
