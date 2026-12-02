@@ -1,0 +1,8 @@
+Mise à jour v82 du dépôt kao-party-android
+
+1. Sur GitHub, « Add file » > « Upload files » : glisse les dossiers www, ressources et scripts
+   (www/index.html remplace l'ancien). Commit.
+2. Ouvre .github/workflows/build-apk.yml > crayon > remplace tout le contenu par celui du fichier
+   .github/workflows/build-apk.yml de ce zip. Commit.
+3. Onglet Actions > Build KAO Party APK > Run workflow. L'APK est dans « Artifacts » (kao-party-apk).
+4. Désinstalle l'ancienne version sur le téléphone avant d'installer la nouvelle si l'icône ne change pas.
