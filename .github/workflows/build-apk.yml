@@ -24,6 +24,16 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Fichiers du projet (créés s'ils manquent)
+        run: |
+          if [ ! -f package.json ]; then
+            echo '{"name":"kao-party","version":"1.0.0","private":true,"dependencies":{"@capacitor/android":"^8.0.0","@capacitor/core":"^8.0.0"},"devDependencies":{"@capacitor/cli":"^8.0.0"}}' > package.json
+          fi
+          if [ ! -f capacitor.config.json ]; then
+            echo '{"appId":"fr.kaoparty.app","appName":"KAO Party","webDir":"www","backgroundColor":"#07060d"}' > capacitor.config.json
+          fi
+          ls -la . www
+
       - name: Dépendances
         run: |
           npm install
