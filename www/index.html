@@ -84,6 +84,19 @@ html.roi-attente #carte::before { opacity: 0 !important; }
 #home:has(.joueur-tag:nth-child(7)) .hero-cartes { display: block !important; }
 @media (max-height: 900px) and (min-height: 721px) { #home:has(.joueur-tag:nth-child(3)) .hero-c.h3 { display: flex !important; } }
 @media (max-height: 740px) { #home:has(.joueur-tag) .hero-c.h1, #home:has(.joueur-tag) .hero-c.h2 { display: flex !important; } }
+/* v96 : page Premium allégée (tient sans défilement) */
+.tp-sous[hidden] { display: none; }
+/* v97 : Son du menu = ligne avec interrupteur */
+.t-son-ligne { display: flex; align-items: center; width: 100%; text-align: left; }
+.t-son-ligne .t-lib { flex: 1; min-width: 0; }
+.t-ico-son svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; width: 20px; height: 20px; }
+.t-switch { position: relative; flex-shrink: 0; width: 50px; height: 30px; border-radius: 999px; background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.18); transition: background .2s, border-color .2s; }
+.t-switch i { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #d9d7f0;
+  box-shadow: 0 2px 6px rgba(0,0,0,.4); transition: transform .2s cubic-bezier(.22,1,.36,1), background .2s; }
+.t-son-ligne[aria-pressed="true"] .t-switch { background: #2fbf71; border-color: #46d98a; }
+.t-son-ligne[aria-pressed="true"] .t-switch i { transform: translateX(20px); background: #fff; }
+.t-son-ligne.off { color: inherit; }
 </style>
 <style>
 :root {
@@ -3086,13 +3099,11 @@ body:has(#jeu.on):has(#carte .rv-box) .toast { bottom: auto; top: calc(env(safe-
       </div>
       <button class="t-item" id="mecaAmbMenuBtn"><span class="t-ico" aria-hidden="true"><svg><use href="#i-thermo"/></svg></span><span id="mecaAmbMenuTxt">Mode de jeu : Ambiance</span></button>
       <button class="t-item" id="scoresBtn" hidden><span class="t-ico" aria-hidden="true"><svg><use href="#i-crown"/></svg></span>Scores</button>
-      <div class="t-item t-groupe t-son" role="group" aria-label="Son">
-        <span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/></svg></span>
-        <span class="t-actions">
-          <button class="t-mini t-bascule" id="sonMenuBtn" data-son-btn type="button" aria-pressed="true" aria-label="Son activé : appuyer pour couper"><i aria-hidden="true"></i>Son</button>
-          <button class="t-mini t-bascule" id="vibMenuBtn" data-vib-btn type="button" aria-pressed="true" aria-label="Vibrations activées : appuyer pour couper"><i aria-hidden="true"></i>Vibrations</button>
-        </span>
-      </div>
+      <button class="t-item t-son-ligne" id="sonMenuBtn" data-son-btn type="button" aria-pressed="true" aria-label="Son activé : appuyer pour couper">
+        <span class="t-ico t-ico-son" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/></svg></span>
+        <span class="t-lib">Son</span>
+        <span class="t-switch" aria-hidden="true"><i></i></span>
+      </button>
       <button class="t-item" id="infoMenuBtn"><span class="t-ico" aria-hidden="true"><svg><use href="#i-info"/></svg></span>Informations</button>
       <button class="t-item danger" id="quitterBtn"><span class="t-ico" aria-hidden="true"><svg><use href="#i-door"/></svg></span>Quitter sans bilan</button>
     </div>
@@ -3350,20 +3361,19 @@ body:has(#jeu.on):has(#carte .rv-box) .toast { bottom: auto; top: calc(env(safe-
     <div class="tp-h"></div>
     <div class="tp-ico" aria-hidden="true"><span class="crown"><svg><use href="#i-crown"/></svg></span></div>
     <div class="tp-titre" id="premTitre">KAO PREMIUM</div>
-    <div class="tp-sous" id="premSous">Le jeu complet, pour que chaque soirée soit différente</div>
+    <div class="tp-sous" id="premSous" hidden></div>
     <div class="tp-avs">
       <div class="tp-av"><span class="tp-av-ico" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span id="premAvCartes">+1 196 cartes exclusives</span></div>
-      <div class="tp-av"><span class="tp-av-ico" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span id="premAvCats">Toutes les catégories, au complet</span></div>
+      <div class="tp-av"><span class="tp-av-ico" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span id="premAvCats">Toutes les catégories et les mises à jour</span></div>
       <div class="tp-av"><span class="tp-av-ico" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Sans publicité, sans compte, même hors ligne</div>
-      <div class="tp-av"><span class="tp-av-ico" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Les mises à jour du deck incluses</div>
     </div>
     <div class="tp-prix" id="premPrix">
       <div class="tp-montant">4,99 €</div>
-      <div class="tp-periode">Paiement unique · sans abonnement</div>
+      <div class="tp-periode">TTC · paiement unique via Google Play, sans abonnement</div>
     </div>
     <label class="tp-retract" id="premRetract">
       <input type="checkbox" id="retractCase">
-      <span>Paiement unique de 4,99&nbsp;€ TTC via Google Play. En cochant cette case, je demande l'accès immédiat au contenu et je renonce à mon droit de rétractation de 14&nbsp;jours (art.&nbsp;L221-28, 13° du Code de la consommation).</span>
+      <span>En cochant, je demande l'accès immédiat au contenu et je renonce à mon droit de rétractation de 14&nbsp;jours (art.&nbsp;L221-28 C.&nbsp;conso.).</span>
     </label>
     <button class="btn-acheter" id="acheterBtn" disabled>Débloquer tout le jeu</button>
     <div class="tp-liens" id="premLiens">
@@ -4068,7 +4078,7 @@ function majPremiumUI() {
   const st = statsDeck();
   const avC = document.getElementById('premAvCartes'), avK = document.getElementById('premAvCats');
   if (avC) avC.textContent = '+' + String(st.prem).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + ' cartes exclusives' + (st.soirees > 2 ? ' : jusqu\u2019à ' + st.soirees + ' soirées sans revoir une carte' : '');   // v66
-  if (avK) avK.textContent = 'Toutes les catégories, au complet';
+  if (avK) avK.textContent = 'Toutes les catégories et les mises à jour';
   const btn = document.getElementById('premBtn');
   const lbl = document.querySelector('#premBtn .btn-prem-label');
   const prix = document.querySelector('#premBtn .btn-prem-prix');
@@ -4082,7 +4092,7 @@ function majPremiumUI() {
     if (lbl) lbl.textContent = 'Tes avantages Premium';
     if (prix) prix.style.display = 'none';
     if (titre) titre.textContent = 'KAO PREMIUM ACTIVÉ';
-    if (sous) sous.textContent = 'Merci ! Toutes les cartes exclusives sont débloquées.';
+    if (sous) { sous.textContent = 'Merci ! Toutes les cartes exclusives sont débloquées.'; sous.hidden = false; }
     if (boxPrix) boxPrix.style.display = 'none';
     if (acheter) acheter.style.display = 'none';
     const rt = document.getElementById('premRetract'); if (rt) rt.style.display = 'none';
@@ -4092,7 +4102,7 @@ function majPremiumUI() {
     if (lbl) lbl.textContent = 'Passer en Premium';
     if (prix) prix.style.display = '';
     if (titre) titre.textContent = 'KAO PREMIUM';
-    if (sous) sous.textContent = 'Le jeu complet, pour que chaque soirée soit différente';
+    if (sous) { sous.textContent = ''; sous.hidden = true; }   // v96 : page Premium allégée
     if (boxPrix) boxPrix.style.display = '';
     if (acheter) acheter.style.display = '';
     const rt = document.getElementById('premRetract'); if (rt) rt.style.display = '';
@@ -7033,7 +7043,7 @@ document.documentElement.classList.add('fonts-loading');
 initPremium();
 window.addEventListener('load', () => {
   let premier = false; try { premier = localStorage.getItem('kao_age') !== 'ok'; } catch (e) {}
-  setTimeout(() => document.getElementById('splash').classList.add('out'), premier ? 400 : 950);   // v93 : durée d'origine (0,95 s), animation allégée v92 conservée
+  setTimeout(() => document.getElementById('splash').classList.add('out'), premier ? 2000 : 2000);   // v96 : écran d'ouverture 2 s ; v93 : durée d'origine (0,95 s), animation allégée v92 conservée
 
   if (document.fonts && document.fonts.load) {
     document.fonts.load('700 1em "DM Sans"').then(() => {
