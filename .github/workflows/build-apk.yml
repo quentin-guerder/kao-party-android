@@ -70,6 +70,9 @@ jobs:
           open(p, 'w').write(s)
           PY
 
+      - name: Plein écran (barres du système masquées)
+        run: python3 scripts/plein_ecran.py
+
       - name: Compiler l'APK
         working-directory: android
         run: |
