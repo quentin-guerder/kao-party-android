@@ -60,11 +60,8 @@ for nom, f in DENSITES.items():
 
 
 def splash(l, h):
-    img = Image.new('RGBA', (l, h), FOND + (255,))
-    cote = int(min(l, h) * 0.42)
-    ic = icone.resize((cote, cote), Image.LANCZOS)
-    img.paste(ic, ((l - cote) // 2, (h - cote) // 2), masque(cote, False))
-    return img.convert('RGB')
+    # Écran de lancement Android : fond seul ; le logo KAO PARTY apparaît ensuite dans l'écran d'ouverture du jeu (même style que l'accueil)
+    return Image.new('RGB', (l, h), FOND)
 
 
 for nom, (l, h) in SPLASH_PORT.items():
